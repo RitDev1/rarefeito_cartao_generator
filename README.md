@@ -1,0 +1,1 @@
+# rarefeito_cartao_generator
