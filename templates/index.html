@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Ticket Generator — Passagens Aéreas</title>
+    <meta name="description" content="Gere e-tickets em PDF para passagens aéreas GOL, LATAM e Azul. Busque sua reserva e baixe o comprovante.">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#0a0e1a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="/static/icon-192.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ===== RESET & BASE ===== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0e1a;
+            --bg-secondary: #111827;
+            --bg-card: rgba(17, 24, 39, 0.7);
+            --bg-glass: rgba(255, 255, 255, 0.04);
+            --border-glass: rgba(255, 255, 255, 0.08);
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --accent-gol: #F58200;
+            --accent-gol-glow: rgba(245, 130, 0, 0.3);
+            --accent-latam: #E3004F;
+            --accent-latam-glow: rgba(227, 0, 79, 0.3);
+            --accent-azul: #0078D6;
+            --accent-azul-glow: rgba(0, 120, 214, 0.3);
+            --accent-current: var(--accent-gol);
+            --accent-current-glow: var(--accent-gol-glow);
+            --success: #10b981;
+            --error: #ef4444;
+            --warning: #f59e0b;
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --shadow-glow: 0 0 40px var(--accent-current-glow);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ===== ANIMATED BACKGROUND ===== */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .bg-animation .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.15;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .bg-animation .orb:nth-child(1) {
+            width: 600px;
+            height: 600px;
+            background: var(--accent-current);
+            top: -200px;
+            right: -100px;
+            animation-delay: 0s;
+        }
+
+        .bg-animation .orb:nth-child(2) {
+            width: 400px;
+            height: 400px;
+            background: #6366f1;
+            bottom: -100px;
+            left: -100px;
+            animation-delay: -7s;
+        }
+
+        .bg-animation .orb:nth-child(3) {
+            width: 300px;
+            height: 300px;
+            background: var(--accent-current);
+            top: 50%;
+            left: 50%;
+            animation-delay: -14s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(50px, -50px) scale(1.1); }
+            50% { transform: translate(-30px, 30px) scale(0.95); }
+            75% { transform: translate(40px, 20px) scale(1.05); }
+        }
+
+        /* ===== LAYOUT ===== */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .header__icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+            display: inline-block;
+            animation: plane-fly 3s ease-in-out infinite;
+        }
+
+        @keyframes plane-fly {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(-2deg); }
+        }
+
+        .header__title {
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent-current) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .header__subtitle {
+            font-size: 15px;
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+
+        /* ===== CARD ===== */
+        .card {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-xl);
+            padding: 32px;
+            margin-bottom: 24px;
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            border-color: rgba(255, 255, 255, 0.12);
+            box-shadow: var(--shadow-glow);
+        }
+
+        /* ===== AIRLINE SELECTOR ===== */
+        .airline-selector {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .airline-btn {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 20px 12px;
+            border-radius: var(--radius-lg);
+            border: 2px solid var(--border-glass);
+            background: var(--bg-glass);
+            cursor: pointer;
+            transition: var(--transition);
+            overflow: hidden;
+        }
+
+        .airline-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, transparent 0%, var(--btn-color) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .airline-btn:hover {
+            border-color: var(--btn-color);
+            transform: translateY(-2px);
+        }
+
+        .airline-btn:hover::before {
+            opacity: 0.1;
+        }
+
+        .airline-btn.active {
+            border-color: var(--btn-color);
+            box-shadow: 0 0 20px var(--btn-glow);
+        }
+
+        .airline-btn.active::before {
+            opacity: 0.15;
+        }
+
+        .airline-btn[data-airline="gol"] {
+            --btn-color: var(--accent-gol);
+            --btn-glow: var(--accent-gol-glow);
+        }
+        .airline-btn[data-airline="latam"] {
+            --btn-color: var(--accent-latam);
+            --btn-glow: var(--accent-latam-glow);
+        }
+        .airline-btn[data-airline="azul"] {
+            --btn-color: var(--accent-azul);
+            --btn-glow: var(--accent-azul-glow);
+        }
+
+        .airline-btn__logo {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--btn-color);
+            letter-spacing: 1px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .airline-btn__name {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 500;
+            position: relative;
+            z-index: 1;
+        }
+
+        .airline-btn.active .airline-btn__name {
+            color: var(--text-secondary);
+        }
+
+        /* ===== FORM ===== */
+        .form-group {
+            margin-bottom: 20px;
+            animation: fadeInUp 0.4s ease forwards;
+            opacity: 0;
+        }
+
+        .form-group:nth-child(1) { animation-delay: 0.05s; }
+        .form-group:nth-child(2) { animation-delay: 0.1s; }
+        .form-group:nth-child(3) { animation-delay: 0.15s; }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 16px;
+            background: var(--bg-glass);
+            border: 1.5px solid var(--border-glass);
+            border-radius: var(--radius-md);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
+            font-weight: 500;
+            transition: var(--transition);
+            outline: none;
+        }
+
+        .form-group input::placeholder {
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .form-group input:focus {
+            border-color: var(--accent-current);
+            box-shadow: 0 0 0 3px var(--accent-current-glow);
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .form-group .hint {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+
+        /* ===== TABS (Automático / Manual) ===== */
+        .tabs {
+            display: flex;
+            gap: 4px;
+            padding: 4px;
+            background: var(--bg-glass);
+            border-radius: var(--radius-md);
+            margin-bottom: 28px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 10px 16px;
+            border-radius: var(--radius-sm);
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .tab-btn:hover {
+            color: var(--text-secondary);
+        }
+
+        .tab-btn.active {
+            background: var(--accent-current);
+            color: white;
+            box-shadow: 0 2px 8px var(--accent-current-glow);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeInUp 0.3s ease forwards;
+        }
+
+        /* ===== SUBMIT BUTTON ===== */
+        .btn-submit {
+            width: 100%;
+            padding: 16px 24px;
+            border: none;
+            border-radius: var(--radius-md);
+            background: linear-gradient(135deg, var(--accent-current) 0%, color-mix(in srgb, var(--accent-current) 80%, #000) 100%);
+            color: white;
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px var(--accent-current-glow);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+
+        .btn-submit .spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2.5px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        .btn-submit.loading .spinner { display: block; }
+        .btn-submit.loading .btn-text { display: none; }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* ===== RESULT SECTION ===== */
+        .result {
+            display: none;
+        }
+
+        .result.show {
+            display: block;
+            animation: fadeInUp 0.5s ease forwards;
+        }
+
+        .result__status {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 20px;
+            border-radius: var(--radius-md);
+            margin-bottom: 20px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .result__status.success {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            color: var(--success);
+        }
+
+        .result__status.error {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            color: var(--error);
+        }
+
+        /* ===== FLIGHT CARDS ===== */
+        .flight-card {
+            background: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            margin-bottom: 12px;
+            transition: var(--transition);
+        }
+
+        .flight-card:hover {
+            border-color: rgba(255,255,255,0.12);
+        }
+
+        .flight-card__header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .flight-card__badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: var(--accent-current);
+            color: white;
+        }
+
+        .flight-card__date {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .flight-card__route {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .flight-card__airport {
+            text-align: center;
+            flex: 0 0 auto;
+        }
+
+        .flight-card__time {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1;
+        }
+
+        .flight-card__code {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        .flight-card__line {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            position: relative;
+        }
+
+        .flight-card__line::before {
+            content: '';
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent-current), transparent);
+            position: absolute;
+            top: 50%;
+        }
+
+        .flight-card__flight-num {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--accent-current);
+            background: var(--bg-secondary);
+            padding: 2px 10px;
+            border-radius: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .flight-card__class {
+            font-size: 10px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* ===== PASSENGER CARDS ===== */
+        .passenger-card {
+            background: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-md);
+            padding: 16px 20px;
+            margin-bottom: 8px;
+        }
+
+        .passenger-card__name {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .passenger-card__details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .passenger-card__detail {
+            font-size: 12px;
+        }
+
+        .passenger-card__detail-label {
+            color: var(--text-muted);
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .passenger-card__detail-value {
+            color: var(--text-secondary);
+            font-weight: 500;
+            margin-top: 2px;
+        }
+
+        /* ===== DOWNLOAD BUTTONS ===== */
+        .download-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .btn-download {
+            flex: 1;
+            padding: 14px 20px;
+            border-radius: var(--radius-md);
+            border: none;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .btn-download--primary {
+            background: linear-gradient(135deg, var(--accent-current), color-mix(in srgb, var(--accent-current) 70%, #000));
+            color: white;
+        }
+
+        .btn-download--secondary {
+            background: var(--bg-glass);
+            border: 1.5px solid var(--border-glass);
+            color: var(--text-secondary);
+        }
+
+        .btn-download:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px var(--accent-current-glow);
+        }
+
+        /* ===== MANUAL FORM EXTRAS ===== */
+        .manual-section {
+            margin-bottom: 24px;
+        }
+
+        .manual-section__title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .leg-group {
+            background: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+
+        .leg-group__header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .leg-group__title {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--accent-current);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-remove {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--error);
+            font-size: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-remove:hover {
+            background: rgba(239, 68, 68, 0.2);
+            border-color: var(--error);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .form-row .form-group {
+            margin-bottom: 12px;
+        }
+
+        .btn-add {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 10px;
+            border: 1.5px dashed var(--border-glass);
+            border-radius: var(--radius-md);
+            background: transparent;
+            color: var(--text-muted);
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-bottom: 16px;
+        }
+
+        .btn-add:hover {
+            border-color: var(--accent-current);
+            color: var(--accent-current);
+            background: rgba(255,255,255,0.02);
+        }
+
+        /* ===== ROTEIRO TAB STYLES ===== */
+        .roteiro-header {
+            margin-bottom: 16px;
+            text-align: left;
+        }
+        .roteiro-badge {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #4A9A94;
+            background: rgba(74, 154, 148, 0.15);
+            padding: 4px 12px;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            border: 1px solid rgba(74, 154, 148, 0.3);
+        }
+        .roteiro-desc {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+        .roteiro-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 14px;
+            margin-bottom: 12px;
+        }
+        .btn-tool {
+            background: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+            color: var(--text-primary);
+            padding: 8px 14px;
+            border-radius: var(--radius-sm);
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-tool:hover {
+            border-color: #4A9A94;
+            color: #4A9A94;
+            background: rgba(74, 154, 148, 0.1);
+        }
+        .btn-roteiro-action {
+            background: #1F2A52;
+            color: white;
+            border: 1px solid #4A9A94;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 640px) {
+            .container { padding: 20px 16px; }
+            .card { padding: 20px; }
+            .header__title { font-size: 24px; }
+            .airline-btn { padding: 14px 8px; }
+            .airline-btn__logo { font-size: 22px; }
+            .form-row { grid-template-columns: 1fr; }
+            .download-actions { flex-direction: column; }
+            .flight-card__time { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Animated Background -->
+<div class="bg-animation">
+    <div class="orb"></div>
+    <div class="orb"></div>
+    <div class="orb"></div>
+</div>
+
+<div class="container">
+    <!-- Header -->
+    <header class="header">
+        <div class="header__icon">✈️</div>
+        <h1 class="header__title">E-Ticket Generator</h1>
+        <p class="header__subtitle">Busque sua reserva e gere o comprovante em PDF</p>
+    </header>
+
+    <!-- Main Card -->
+    <div class="card" id="mainCard">
+        <!-- Airline Selector -->
+        <div class="airline-selector" id="airlineSelector">
+            <button class="airline-btn active" data-airline="gol" onclick="selectAirline('gol')">
+                <span class="airline-btn__logo">GOL</span>
+                <span class="airline-btn__name">Linhas Aéreas</span>
+            </button>
+            <button class="airline-btn" data-airline="latam" onclick="selectAirline('latam')">
+                <span class="airline-btn__logo">LATAM</span>
+                <span class="airline-btn__name">Airlines</span>
+            </button>
+            <button class="airline-btn" data-airline="azul" onclick="selectAirline('azul')">
+                <span class="airline-btn__logo">AZUL</span>
+                <span class="airline-btn__name">Linhas Aéreas</span>
+            </button>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('auto')" id="tabAuto">🤖 Busca Automática</button>
+            <button class="tab-btn" onclick="switchTab('manual')" id="tabManual">✍️ Inserir Manual</button>
+            <button class="tab-btn" onclick="switchTab('roteiro')" id="tabRoteiro">🗺️ Gerador de Roteiro</button>
+        </div>
+
+        <!-- Tab: Busca Automática -->
+        <div class="tab-content active" id="tabContentAuto">
+            <form id="searchForm" onsubmit="handleSearch(event)">
+                <div class="form-group">
+                    <label for="bookingCode">Código da Reserva</label>
+                    <input type="text" id="bookingCode" name="booking_code"
+                           placeholder="Ex: EVYNXI ou 1272308109912"
+                           maxlength="20" required autocomplete="off">
+                    <div class="hint">Localizador ou número do bilhete</div>
+                </div>
+
+                <div class="form-group" id="lastNameGroup">
+                    <label for="lastName">Sobrenome do Passageiro</label>
+                    <input type="text" id="lastName" name="last_name"
+                           placeholder="Ex: ROSA" autocomplete="off">
+                </div>
+                
+                <div class="form-group" id="fullLastNameGroup">
+                    <label for="fullLastName">Sobrenome Completo (Opcional)</label>
+                    <input type="text" id="fullLastName" name="full_last_name"
+                           placeholder="Sobrescrever nome. Ex: FERNANDO DA ROCHA" autocomplete="off">
+                </div>
+
+                <div class="form-group" id="originGroup">
+                    <label for="origin">Origem</label>
+                    <input type="text" id="origin" name="origin"
+                           placeholder="Ex: GIG ou Rio de Janeiro" autocomplete="off">
+                    <div class="hint">Código do aeroporto ou nome da cidade</div>
+                </div>
+
+                <button type="submit" class="btn-submit" id="btnSearch">
+                    <span class="spinner"></span>
+                    <span class="btn-text">🔍 Buscar Reserva e Gerar PDF</span>
+                </button>
+            </form>
+        </div>
+
+        <!-- Tab: Inserir Manual -->
+        <div class="tab-content" id="tabContentManual">
+            <form id="manualForm" onsubmit="handleManual(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="manualLocator">Localizador</label>
+                        <input type="text" id="manualLocator" placeholder="Ex: EVYNXI" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Companhia</label>
+                        <input type="text" id="manualAirline" readonly>
+                    </div>
+                </div>
+
+                <!-- Trechos -->
+                <div class="manual-section">
+                    <div class="manual-section__title">✈️ Trechos de Voo</div>
+                    <div id="legsContainer">
+                        <!-- Leg template será inserido pelo JS -->
+                    </div>
+                    <button type="button" class="btn-add" onclick="addLeg()">+ Adicionar Trecho</button>
+                </div>
+
+                <!-- Passageiros -->
+                <div class="manual-section">
+                    <div class="manual-section__title">👤 Passageiros</div>
+                    <div id="passengersContainer">
+                        <!-- Passenger template será inserido pelo JS -->
+                    </div>
+                    <button type="button" class="btn-add" onclick="addPassenger()">+ Adicionar Passageiro</button>
+                </div>
+
+                <button type="submit" class="btn-submit" id="btnManual">
+                    <span class="spinner"></span>
+                    <span class="btn-text">📄 Gerar PDF</span>
+                </button>
+            </form>
+        </div>
+
+        <!-- Tab: Gerador de Roteiro (Agência Rarefeito) -->
+        <div class="tab-content" id="tabContentRoteiro">
+            <div class="roteiro-header">
+                <div class="roteiro-badge">AGÊNCIA RAREFEITO · TEMPLATE OFICIAL</div>
+                <p class="roteiro-desc">Gere roteiros completos em PDF com capa ilustrada, cartões de voo e trem, hotéis, programação diária com ingressos e resumo geral da viagem.</p>
+            </div>
+
+            <div class="roteiro-toolbar">
+                <button type="button" class="btn-tool" onclick="carregarExemploRoteiro()">
+                    📋 Carregar Exemplo (França & Itália)
+                </button>
+                <label class="btn-tool" style="cursor: pointer;">
+                    📁 Importar JSON
+                    <input type="file" id="roteiroFileInput" accept=".json" style="display: none;" onchange="importarRoteiroArquivo(event)">
+                </label>
+                <button type="button" class="btn-tool" onclick="baixarRoteiroJSON()">
+                    💾 Baixar JSON
+                </button>
+            </div>
+
+            <div class="form-group" style="margin-top: 10px;">
+                <label for="roteiroJsonInput" style="display: flex; justify-content: space-between; align-items: center;">
+                    <span>Estrutura da Viagem (JSON)</span>
+                    <span id="jsonValidationStatus" style="font-size: 11px; font-weight: 600; color: #4A9A94;">Pronto</span>
+                </label>
+                <textarea id="roteiroJsonInput" name="roteiro_json"
+                          placeholder="Cole ou edite a estrutura JSON do roteiro aqui (ou clique em 'Carregar Exemplo')..."
+                          style="width: 100%; min-height: 290px; font-family: 'Consolas', 'Courier New', monospace; font-size: 12px; line-height: 1.5; padding: 12px; background: rgba(0,0,0,0.35); border: 1px solid var(--border-glass); border-radius: var(--radius-md); color: #f1f5f9; resize: vertical;"
+                          oninput="validarJsonRoteiro()"></textarea>
+                <div class="hint">Capa · Voos & Trens · Hotéis · Programação Diária · Resumo da Viagem</div>
+            </div>
+
+            <button type="button" class="btn-submit" id="btnRoteiro" onclick="handleGerarRoteiro()">
+                <span class="spinner"></span>
+                <span class="btn-text">🚀 Gerar Roteiro em PDF</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Result -->
+    <div class="result" id="resultSection">
+        <div class="card">
+            <div class="result__status" id="resultStatus"></div>
+
+            <div id="flightCards"></div>
+            <div id="passengerCards" style="margin-top: 16px;"></div>
+
+            <div class="download-actions" id="downloadActions" style="display: none;">
+                <a class="btn-download btn-download--primary" id="btnDownloadPdf" href="#" download>
+                    📥 Baixar PDF
+                </a>
+                <a class="btn-download btn-download--secondary" id="btnPreviewPdf" href="#" target="_blank">
+                    👁️ Visualizar
+                </a>
+                <button type="button" class="btn-download btn-roteiro-action" id="btnCriarRoteiroFromBooking" style="display: none;" onclick="criarRoteiroFromCurrentBooking()">
+                    🗺️ Criar Roteiro Deste Voo
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ===== STATE =====
+    let currentAirline = 'gol';
+    let legCount = 0;
+    let passengerCount = 0;
+    let currentBookingResult = null;
+
+    // ===== AIRLINE SELECTION =====
+    function selectAirline(airline) {
+        currentAirline = airline;
+
+        // Update active button
+        document.querySelectorAll('.airline-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.airline === airline);
+        });
+
+        // Update CSS variables
+        const root = document.documentElement;
+        const colors = {
+            gol: { accent: '#F58200', glow: 'rgba(245, 130, 0, 0.3)' },
+            latam: { accent: '#E3004F', glow: 'rgba(227, 0, 79, 0.3)' },
+            azul: { accent: '#0078D6', glow: 'rgba(0, 120, 214, 0.3)' },
+        };
+
+        root.style.setProperty('--accent-current', colors[airline].accent);
+        root.style.setProperty('--accent-current-glow', colors[airline].glow);
+
+        // Update form fields visibility
+        updateFormFields();
+
+        // Update manual airline field
+        const names = { gol: 'GOL', latam: 'LATAM', azul: 'Azul' };
+        document.getElementById('manualAirline').value = names[airline];
+    }
+
+    function updateFormFields() {
+        const lastNameGroup = document.getElementById('lastNameGroup');
+        const fullLastNameGroup = document.getElementById('fullLastNameGroup');
+        const originGroup = document.getElementById('originGroup');
+
+        switch (currentAirline) {
+            case 'gol':
+                lastNameGroup.style.display = 'block';
+                if (fullLastNameGroup) fullLastNameGroup.style.display = 'block';
+                originGroup.style.display = 'block';
+                break;
+            case 'latam':
+                lastNameGroup.style.display = 'block';
+                if (fullLastNameGroup) fullLastNameGroup.style.display = 'block';
+                originGroup.style.display = 'none';
+                document.getElementById('origin').value = '';
+                break;
+            case 'azul':
+                lastNameGroup.style.display = 'none';
+                if (fullLastNameGroup) {
+                    fullLastNameGroup.style.display = 'none';
+                    document.getElementById('fullLastName').value = '';
+                }
+                originGroup.style.display = 'block';
+                document.getElementById('lastName').value = '';
+                break;
+        }
+    }
+
+    // ===== TABS =====
+    function switchTab(tab) {
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+        const selector = document.getElementById('airlineSelector');
+        if (tab === 'auto') {
+            document.getElementById('tabAuto').classList.add('active');
+            document.getElementById('tabContentAuto').classList.add('active');
+            if (selector) selector.style.display = 'grid';
+        } else if (tab === 'manual') {
+            document.getElementById('tabManual').classList.add('active');
+            document.getElementById('tabContentManual').classList.add('active');
+            if (selector) selector.style.display = 'grid';
+        } else if (tab === 'roteiro') {
+            document.getElementById('tabRoteiro').classList.add('active');
+            document.getElementById('tabContentRoteiro').classList.add('active');
+            if (selector) selector.style.display = 'none';
+        }
+    }
+
+    // ===== ROTEIRO FUNCTIONS (AGÊNCIA RAREFEITO) =====
+    async function carregarExemploRoteiro() {
+        try {
+            const res = await fetch('/api/roteiro/example');
+            if (!res.ok) throw new Error('Falha ao obter exemplo');
+            const data = await res.json();
+            document.getElementById('roteiroJsonInput').value = JSON.stringify(data, null, 2);
+            validarJsonRoteiro();
+        } catch (err) {
+            alert('Erro ao carregar exemplo: ' + err.message);
+        }
+    }
+
+    function importarRoteiroArquivo(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            try {
+                const parsed = JSON.parse(e.target.result);
+                document.getElementById('roteiroJsonInput').value = JSON.stringify(parsed, null, 2);
+                validarJsonRoteiro();
+            } catch (err) {
+                alert('O arquivo selecionado não contém um JSON válido: ' + err.message);
+            }
+        };
+        reader.readAsText(file);
+    }
+
+    function baixarRoteiroJSON() {
+        const text = document.getElementById('roteiroJsonInput').value.trim();
+        if (!text) {
+            alert('Insira ou carregue um JSON antes de baixar.');
+            return;
+        }
+        try {
+            JSON.parse(text);
+            const blob = new Blob([text], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'roteiro_viagem.json';
+            a.click();
+            URL.revokeObjectURL(url);
+        } catch (e) {
+            alert('O texto atual não é um JSON válido: ' + e.message);
+        }
+    }
+
+    function validarJsonRoteiro() {
+        const text = document.getElementById('roteiroJsonInput').value.trim();
+        const statusEl = document.getElementById('jsonValidationStatus');
+        if (!text) {
+            statusEl.textContent = 'JSON Vazio';
+            statusEl.style.color = 'var(--text-muted)';
+            return false;
+        }
+        try {
+            JSON.parse(text);
+            statusEl.textContent = '✓ JSON Válido';
+            statusEl.style.color = '#10b981';
+            return true;
+        } catch (e) {
+            statusEl.textContent = '✕ JSON Inválido';
+            statusEl.style.color = '#ef4444';
+            return false;
+        }
+    }
+
+    async function handleGerarRoteiro() {
+        const text = document.getElementById('roteiroJsonInput').value.trim();
+        if (!text) {
+            alert('Por favor, insira o JSON do roteiro ou clique em "Carregar Exemplo".');
+            return;
+        }
+
+        let parsed;
+        try {
+            parsed = JSON.parse(text);
+        } catch (e) {
+            showError('Erro de sintaxe no JSON: ' + e.message);
+            return;
+        }
+
+        const btn = document.getElementById('btnRoteiro');
+        btn.classList.add('loading');
+        btn.disabled = true;
+        hideResult();
+
+        try {
+            const response = await fetch('/api/roteiro/generate', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(parsed),
+            });
+
+            const result = await response.json();
+            if (response.ok && result.success) {
+                showResult(result);
+            } else {
+                showError(result.error || 'Erro ao gerar PDF do roteiro');
+            }
+        } catch (err) {
+            showError('Erro de conexão ao gerar roteiro: ' + err.message);
+        } finally {
+            btn.classList.remove('loading');
+            btn.disabled = false;
+        }
+    }
+
+    async function criarRoteiroFromCurrentBooking() {
+        if (!currentBookingResult) return;
+        try {
+            const res = await fetch('/api/roteiro/from-booking', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(currentBookingResult),
+            });
+            const data = await res.json();
+            if (data.success && data.roteiro) {
+                document.getElementById('roteiroJsonInput').value = JSON.stringify(data.roteiro, null, 2);
+                validarJsonRoteiro();
+                switchTab('roteiro');
+                document.getElementById('mainCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else {
+                alert('Não foi possível gerar o roteiro a partir deste voo: ' + (data.error || 'Erro'));
+            }
+        } catch (err) {
+            alert('Erro de conexão: ' + err.message);
+        }
+    }
+
+    // ===== SEARCH (AUTOMATIC) =====
+    async function handleSearch(e) {
+        e.preventDefault();
+
+        const btn = document.getElementById('btnSearch');
+        btn.classList.add('loading');
+        btn.disabled = true;
+
+        hideResult();
+
+        const payload = {
+            airline: currentAirline,
+            booking_code: document.getElementById('bookingCode').value.trim(),
+            last_name: document.getElementById('lastName').value.trim(),
+            full_last_name: document.getElementById('fullLastName').value.trim(),
+            origin: document.getElementById('origin').value.trim(),
+        };
+
+        try {
+            const response = await fetch('/api/search', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload),
+            });
+
+            const responseText = await response.text();
+            let result;
+            try {
+                result = JSON.parse(responseText);
+            } catch (e) {
+                throw new Error(`O servidor falhou (Status ${response.status}). Pode ser falta de memória no Render ou timeout. Detalhes: ` + responseText.substring(0, 100));
+            }
+
+            if (response.ok && result.success) {
+                showResult(result);
+            } else {
+                showError(result.error || 'Erro desconhecido');
+            }
+        } catch (err) {
+            showError(`Erro de conexão: ${err.message}`);
+        } finally {
+            btn.classList.remove('loading');
+            btn.disabled = false;
+        }
+    }
+
+    // ===== MANUAL FORM =====
+    function addLeg(direction = '') {
+        legCount++;
+        const container = document.getElementById('legsContainer');
+        const div = document.createElement('div');
+        div.className = 'leg-group';
+        div.id = `leg-${legCount}`;
+        div.innerHTML = `
+            <div class="leg-group__header">
+                <span class="leg-group__title">Trecho ${legCount}</span>
+                <button type="button" class="btn-remove" onclick="removeLeg(${legCount})">×</button>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Direção</label>
+                    <input type="text" name="leg_direction_${legCount}" value="${direction || (legCount === 1 ? 'IDA' : 'VOLTA')}" placeholder="IDA ou VOLTA">
+                </div>
+                <div class="form-group">
+                    <label>Nº do Voo</label>
+                    <input type="text" name="leg_flight_${legCount}" placeholder="Ex: GL02124">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Origem (código)</label>
+                    <input type="text" name="leg_origin_code_${legCount}" placeholder="GIG" maxlength="3">
+                </div>
+                <div class="form-group">
+                    <label>Cidade Origem</label>
+                    <input type="text" name="leg_origin_city_${legCount}" placeholder="Rio De Janeiro">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Destino (código)</label>
+                    <input type="text" name="leg_dest_code_${legCount}" placeholder="CGR" maxlength="3">
+                </div>
+                <div class="form-group">
+                    <label>Cidade Destino</label>
+                    <input type="text" name="leg_dest_city_${legCount}" placeholder="Campo Grande">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Data Partida</label>
+                    <input type="text" name="leg_dep_date_${legCount}" placeholder="07/08/2026">
+                </div>
+                <div class="form-group">
+                    <label>Hora Partida</label>
+                    <input type="text" name="leg_dep_time_${legCount}" placeholder="21:00">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Data Chegada</label>
+                    <input type="text" name="leg_arr_date_${legCount}" placeholder="07/08/2026">
+                </div>
+                <div class="form-group">
+                    <label>Hora Chegada</label>
+                    <input type="text" name="leg_arr_time_${legCount}" placeholder="22:25">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Classe</label>
+                <input type="text" name="leg_class_${legCount}" value="Econômica" placeholder="Econômica">
+            </div>
+        `;
+        container.appendChild(div);
+    }
+
+    function removeLeg(id) {
+        const el = document.getElementById(`leg-${id}`);
+        if (el) el.remove();
+    }
+
+    function addPassenger() {
+        passengerCount++;
+        const container = document.getElementById('passengersContainer');
+        const div = document.createElement('div');
+        div.className = 'leg-group';
+        div.id = `pax-${passengerCount}`;
+        div.innerHTML = `
+            <div class="leg-group__header">
+                <span class="leg-group__title">Passageiro ${passengerCount}</span>
+                <button type="button" class="btn-remove" onclick="removePassenger(${passengerCount})">×</button>
+            </div>
+            <div class="form-group">
+                <label>Nome Completo</label>
+                <input type="text" name="pax_name_${passengerCount}" placeholder="JOAO VINICIUS JOBIM ROSA">
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>E-Ticket</label>
+                    <input type="text" name="pax_eticket_${passengerCount}" placeholder="1272308109912">
+                </div>
+                <div class="form-group">
+                    <label>Assento Ida</label>
+                    <input type="text" name="pax_seat_out_${passengerCount}" placeholder="T1">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Assento Volta</label>
+                    <input type="text" name="pax_seat_ret_${passengerCount}" placeholder="T1">
+                </div>
+                <div class="form-group">
+                    <label>Bagagens Despachadas</label>
+                    <input type="number" name="pax_bags_${passengerCount}" value="1" min="0" max="10">
+                </div>
+            </div>
+        `;
+        container.appendChild(div);
+    }
+
+    function removePassenger(id) {
+        const el = document.getElementById(`pax-${id}`);
+        if (el) el.remove();
+    }
+
+    async function handleManual(e) {
+        e.preventDefault();
+
+        const btn = document.getElementById('btnManual');
+        btn.classList.add('loading');
+        btn.disabled = true;
+
+        hideResult();
+
+        // Collect legs
+        const legs = [];
+        document.querySelectorAll('#legsContainer .leg-group').forEach(group => {
+            const id = group.id.split('-')[1];
+            const getVal = (name) => (group.querySelector(`[name="${name}_${id}"]`)?.value || '').trim();
+            legs.push({
+                direction: getVal('leg_direction'),
+                flight_number: getVal('leg_flight'),
+                origin_code: getVal('leg_origin_code').toUpperCase(),
+                origin_city: getVal('leg_origin_city'),
+                destination_code: getVal('leg_dest_code').toUpperCase(),
+                destination_city: getVal('leg_dest_city'),
+                departure_date: getVal('leg_dep_date'),
+                departure_time: getVal('leg_dep_time'),
+                arrival_date: getVal('leg_arr_date'),
+                arrival_time: getVal('leg_arr_time'),
+                flight_class: getVal('leg_class') || 'Econômica',
+            });
+        });
+
+        // Collect passengers
+        const passengers = [];
+        document.querySelectorAll('#passengersContainer .leg-group').forEach(group => {
+            const id = group.id.split('-')[1];
+            const getVal = (name) => (group.querySelector(`[name="${name}_${id}"]`)?.value || '').trim();
+            const bags = parseInt(getVal('pax_bags')) || 0;
+            passengers.push({
+                full_name: getVal('pax_name'),
+                e_ticket: getVal('pax_eticket'),
+                seat_outbound: getVal('pax_seat_out'),
+                seat_return: getVal('pax_seat_ret'),
+                baggage_outbound: { checked_bags: bags, checked_weight_kg: 23, carry_on: 1 },
+                baggage_return: { checked_bags: bags, checked_weight_kg: 23, carry_on: 1 },
+            });
+        });
+
+        const payload = {
+            airline: currentAirline,
+            locator: document.getElementById('manualLocator').value.trim().toUpperCase(),
+            legs,
+            passengers,
+        };
+
+        try {
+            const response = await fetch('/api/generate-manual', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload),
+            });
+
+            const result = await response.json();
+
+            if (response.ok && result.success) {
+                showResult(result);
+            } else {
+                showError(result.error || 'Erro ao gerar PDF');
+            }
+        } catch (err) {
+            showError(`Erro de conexão: ${err.message}`);
+        } finally {
+            btn.classList.remove('loading');
+            btn.disabled = false;
+        }
+    }
+
+    // ===== RESULT DISPLAY =====
+    function showResult(result) {
+        const section = document.getElementById('resultSection');
+        const status = document.getElementById('resultStatus');
+        const flightCards = document.getElementById('flightCards');
+        const passengerCards = document.getElementById('passengerCards');
+        const downloadActions = document.getElementById('downloadActions');
+
+        // Status
+        status.className = 'result__status success';
+        status.innerHTML = `✅ ${result.message}`;
+
+        // Flight cards
+        flightCards.innerHTML = '';
+        if (result.data && result.data.legs) {
+            result.data.legs.forEach(leg => {
+                flightCards.innerHTML += `
+                    <div class="flight-card">
+                        <div class="flight-card__header">
+                            <span class="flight-card__badge">${leg.direction}</span>
+                            <span class="flight-card__date">${leg.departure_date}</span>
+                        </div>
+                        <div class="flight-card__route">
+                            <div class="flight-card__airport">
+                                <div class="flight-card__time">${leg.departure_time || '--:--'}</div>
+                                <div class="flight-card__code">${leg.origin_code || '---'}</div>
+                            </div>
+                            <div class="flight-card__line">
+                                <span class="flight-card__flight-num">${leg.flight_number || '---'}</span>
+                                <span class="flight-card__class">${leg.flight_class}</span>
+                            </div>
+                            <div class="flight-card__airport">
+                                <div class="flight-card__time">${leg.arrival_time || '--:--'}</div>
+                                <div class="flight-card__code">${leg.destination_code || '---'}</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // Passenger cards
+        passengerCards.innerHTML = '';
+        if (result.data && result.data.passengers) {
+            result.data.passengers.forEach(pax => {
+                passengerCards.innerHTML += `
+                    <div class="passenger-card">
+                        <div class="passenger-card__name">👤 ${pax.full_name}</div>
+                        <div class="passenger-card__details">
+                            ${pax.e_ticket ? `
+                            <div class="passenger-card__detail">
+                                <div class="passenger-card__detail-label">E-Ticket</div>
+                                <div class="passenger-card__detail-value">${pax.e_ticket}</div>
+                            </div>` : ''}
+                            ${pax.seat_outbound ? `
+                            <div class="passenger-card__detail">
+                                <div class="passenger-card__detail-label">Assento Ida</div>
+                                <div class="passenger-card__detail-value">${pax.seat_outbound}</div>
+                            </div>` : ''}
+                            ${pax.seat_return ? `
+                            <div class="passenger-card__detail">
+                                <div class="passenger-card__detail-label">Assento Volta</div>
+                                <div class="passenger-card__detail-value">${pax.seat_return}</div>
+                            </div>` : ''}
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // Download buttons
+        if (result.pdf_filename) {
+            downloadActions.style.display = 'flex';
+            document.getElementById('btnDownloadPdf').href = `/api/download/${result.pdf_filename}`;
+            document.getElementById('btnPreviewPdf').href = `/api/preview/${result.pdf_filename}`;
+        }
+
+        currentBookingResult = result.data || null;
+        const btnCriarRoteiro = document.getElementById('btnCriarRoteiroFromBooking');
+        if (btnCriarRoteiro) {
+            if (currentBookingResult && currentBookingResult.legs && currentBookingResult.legs.length > 0) {
+                btnCriarRoteiro.style.display = 'inline-flex';
+            } else {
+                btnCriarRoteiro.style.display = 'none';
+            }
+        }
+
+        section.classList.add('show');
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function showError(message) {
+        const section = document.getElementById('resultSection');
+        const status = document.getElementById('resultStatus');
+
+        status.className = 'result__status error';
+        status.innerHTML = `❌ ${message}`;
+
+        document.getElementById('flightCards').innerHTML = '';
+        document.getElementById('passengerCards').innerHTML = '';
+        document.getElementById('downloadActions').style.display = 'none';
+
+        section.classList.add('show');
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function hideResult() {
+        document.getElementById('resultSection').classList.remove('show');
+    }
+
+    // ===== INIT =====
+    document.addEventListener('DOMContentLoaded', () => {
+        selectAirline('gol');
+        addLeg('IDA');
+        addLeg('VOLTA');
+        addPassenger();
+    });
+    // ===== PWA SERVICE WORKER =====
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('/sw.js').then(registration => {
+                console.log('SW registered:', registration);
+            }).catch(error => {
+                console.log('SW registration failed:', error);
+            });
+        });
+    }
+</script>
+
+</body>
+</html>

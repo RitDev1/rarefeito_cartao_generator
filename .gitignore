@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+.pytest_cache/
+
+# Logs e ambiente
+*.log
+.env
+.env.*
+
+# Dados gerados em execução e perfil de navegador
+output/
+screenshots/
+downloaded_files/
+chrome_profile_copy/
+
+# Dumps e arquivos temporários de debug/teste
+*_dump.*
+*_debug.*
+azul_api_debug_*.json
+dropdown_cgr.*
+azul_test_*.png
+times_output.txt
+test_*.pdf
+template_roteiro/teste_roteiro.pdf
+temp*.py
+debug_*.py
+intercept.py
+parse_*.py
+test_gol*.py
+test_azul*.py
+test_para_link.py
+
+# Sistema e IDEs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

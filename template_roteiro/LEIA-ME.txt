@@ -1,0 +1,20 @@
+TEMPLATE DE ROTEIRO – AGÊNCIA RAREFEITO
+=======================================
+
+Conteúdo da pasta
+- gerar_roteiro.py ........ gera o PDF a partir de um arquivo .json
+- viagem_camila_lucas.json  exemplo completo (viagem França & Itália)
+- logo_full.png ........... logo completa (capa), fundo transparente
+- logo_symbol.png ......... só o símbolo (cabeçalho das páginas)
+- fonts/ .................. fontes Playfair Display e Montserrat
+
+Como usar numa nova viagem
+1. Copie o viagem_camila_lucas.json e troque os dados (clientes, voos, trens, hotéis, dias).
+2. Rode:  python3 gerar_roteiro.py nova_viagem.json Roteiro_Cliente.pdf
+
+Ou, mais fácil: envie esta pasta (zip) ao Claude junto com os prints das reservas
+e peça "monte o roteiro no template da Rarefeito".
+
+Estrutura do PDF: capa · voos/trens (cartões + dicas) · hotéis · dia a dia · resumão.
+Cores aceitas nos campos "cor": navy, teal, sky, green, muted.
+Selos de ingresso: {"tipo":"getyourguide","codigo","pin"} · {"tipo":"drive","texto"} · {"tipo":"atencao","texto"}

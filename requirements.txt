@@ -1,0 +1,8 @@
+playwright>=1.40.0
+playwright-stealth>=1.0.6
+reportlab>=4.0
+Pillow>=10.0
+flask>=3.0
+flask-cors>=4.0
+gunicorn>=21.2.0
+curl-cffi>=0.7.1

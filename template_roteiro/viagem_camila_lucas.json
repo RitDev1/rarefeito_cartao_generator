@@ -1,0 +1,1259 @@
+{
+ "agencia": "Agência Rarefeito",
+ "titulo_curto": "França & Itália",
+ "destinos": [
+  "França",
+  "Itália"
+ ],
+ "periodo": "02 a 16 de novembro de 2026",
+ "viajantes": [
+  "Camila de Freitas Rodrigues",
+  "Lucas Arruda Franco"
+ ],
+ "viajantes_curto": "Camila & Lucas",
+ "despedida": "Boa viagem, Camila e Lucas!",
+ "cores_cidades": {
+  "Paris": "navy",
+  "Roma": "teal",
+  "Florença": "sky",
+  "Veneza": "green",
+  "Rio": "muted"
+ },
+ "secoes_transporte": [
+  {
+   "numero": 1,
+   "rotulo": "VOOS",
+   "nova_secao_depois": false,
+   "titulo": "Voos internacionais",
+   "subtitulo": "Ida e volta Rio de Janeiro – Paris, com a Air France. Horários sempre no fuso local de cada cidade.",
+   "cartoes": [
+    {
+     "tag": "IDA",
+     "cor": "navy",
+     "data": "Segunda-feira, 02 de novembro de 2026",
+     "empresa": "Air France · AF 0409",
+     "origem": {
+      "codigo": "GIG",
+      "cidade": "Rio de Janeiro",
+      "local": "Aeroporto Internacional do Galeão"
+     },
+     "destino": {
+      "codigo": "CDG",
+      "cidade": "Paris",
+      "local": "Aeroporto Charles de Gaulle"
+     },
+     "saida": "23h40",
+     "chegada": "14h45",
+     "chegada_nota": "TER 03/11",
+     "duracao": "11h05",
+     "colunas": [
+      [
+       "Cabine",
+       "Econômica"
+      ],
+      [
+       "Localizador",
+       "B6TERW"
+      ],
+      [
+       "Passageiros",
+       "2 adultos"
+      ],
+      [
+       "Bagagem",
+       "23 kg inclusa"
+      ]
+     ]
+    },
+    {
+     "tag": "VOLTA",
+     "cor": "teal",
+     "data": "Segunda-feira, 16 de novembro de 2026",
+     "empresa": "Air France · AF 0410",
+     "origem": {
+      "codigo": "CDG",
+      "cidade": "Paris",
+      "local": "Aeroporto Charles de Gaulle"
+     },
+     "destino": {
+      "codigo": "GIG",
+      "cidade": "Rio de Janeiro",
+      "local": "Aeroporto Internacional do Galeão"
+     },
+     "saida": "13h50",
+     "chegada": "21h25",
+     "duracao": "11h35",
+     "colunas": [
+      [
+       "Cabine",
+       "Econômica"
+      ],
+      [
+       "Localizador",
+       "B6TERW"
+      ],
+      [
+       "Passageiros",
+       "2 adultos"
+      ],
+      [
+       "Bagagem",
+       "23 kg inclusa"
+      ]
+     ]
+    }
+   ],
+   "dicas_titulo": "DICAS PARA O DIA DO VOO",
+   "dicas": [
+    "Chegue ao aeroporto com 3 horas de antecedência.",
+    "Check-in online abre 30 horas antes, no site ou app da Air France.",
+    "O embarque encerra de 15 a 20 minutos antes da partida.",
+    "Paris está 4 horas à frente de Brasília em novembro.",
+    "Passaportes sempre na bagagem de mão."
+   ]
+  },
+  {
+   "numero": 1,
+   "rotulo": "VOOS",
+   "titulo": "Voos na Europa",
+   "subtitulo": "Trechos entre as cidades da viagem. França e Itália estão no mesmo fuso horário.",
+   "cartoes": [
+    {
+     "tag": "PARIS – ROMA",
+     "cor": "sky",
+     "data": "Sexta-feira, 06 de novembro de 2026",
+     "empresa": "easyJet · EJU 4939",
+     "origem": {
+      "codigo": "ORY",
+      "cidade": "Paris",
+      "local": "Aeroporto de Orly · Terminal 1"
+     },
+     "destino": {
+      "codigo": "FCO",
+      "cidade": "Roma",
+      "local": "Aeroporto de Fiumicino · Terminal 1"
+     },
+     "saida": "11h35",
+     "chegada": "13h40",
+     "duracao": "2h05",
+     "colunas": [
+      [
+       "Terminais",
+       "ORY 1 / FCO T1"
+      ],
+      [
+       "Localizador",
+       "KCBZZ17"
+      ],
+      [
+       "Passageiros",
+       "2 adultos"
+      ],
+      [
+       "Bagagem",
+       "23 kg inclusa"
+      ]
+     ]
+    },
+    {
+     "tag": "VENEZA – PARIS",
+     "cor": "sky",
+     "data": "Sexta-feira, 13 de novembro de 2026",
+     "empresa": "Air France · AF 1127",
+     "origem": {
+      "codigo": "VCE",
+      "cidade": "Veneza",
+      "local": "Aeroporto Marco Polo"
+     },
+     "destino": {
+      "codigo": "CDG",
+      "cidade": "Paris",
+      "local": "Aeroporto Charles de Gaulle"
+     },
+     "saida": "09h50",
+     "chegada": "11h45",
+     "duracao": "1h55",
+     "colunas": [
+      [
+       "Cabine",
+       "Econômica"
+      ],
+      [
+       "Localizador",
+       "COL3UP"
+      ],
+      [
+       "Passageiros",
+       "2 adultos"
+      ],
+      [
+       "Bagagem",
+       "23 kg inclusa"
+      ]
+     ]
+    }
+   ],
+   "dicas_titulo": "DICAS PARA ESTES VOOS",
+   "dicas": [
+    "Paris – Roma (easyJet): o despacho de bagagem fecha 40 minutos antes da partida. Saia do hotel com folga.",
+    "Faça o check-in e baixe o cartão de embarque no app da easyJet.",
+    "Na easyJet, a bagagem de mão segue as regras da tarifa comprada: confira o tamanho antes.",
+    "Veneza – Paris (Air France): o check-in online abre 30 horas antes. Chegue ao aeroporto 2 horas antes do voo.",
+    "Não há diferença de fuso entre França e Itália."
+   ]
+  },
+  {
+   "numero": 2,
+   "rotulo": "TRENS",
+   "titulo": "Trens na Itália",
+   "subtitulo": "Trechos de trem entre as cidades italianas. Horários no fuso local.",
+   "cartoes": [
+    {
+     "trem": true,
+     "tag": "ROMA – FLORENÇA",
+     "cor": "teal",
+     "data": "Segunda-feira, 09 de novembro de 2026",
+     "empresa": "Trenitalia",
+     "origem": {
+      "codigo": "Roma",
+      "cidade": "Roma Tiburtina",
+      "local": "Estação de trem"
+     },
+     "destino": {
+      "codigo": "Florença",
+      "cidade": "Firenze Santa Maria Novella",
+      "local": "Estação de trem"
+     },
+     "saida": "09h35",
+     "chegada": "11h01",
+     "duracao": "1h26",
+     "colunas": [
+      [
+       "Trem",
+       "Frecciarossa 9308"
+      ],
+      [
+       "Código da reserva",
+       "J5E7M5"
+      ],
+      [
+       "Passageiros",
+       "2 adultos"
+      ],
+      [
+       "Assentos",
+       "A confirmar"
+      ]
+     ]
+    },
+    {
+     "trem": true,
+     "tag": "FLORENÇA – VENEZA",
+     "cor": "teal",
+     "data": "Quarta-feira, 11 de novembro de 2026",
+     "empresa": "Trem 8908",
+     "origem": {
+      "codigo": "Florença",
+      "cidade": "Firenze Santa Maria Novella",
+      "local": "Estação de trem"
+     },
+     "destino": {
+      "codigo": "Veneza",
+      "cidade": "Venezia Santa Lucia",
+      "local": "Estação de trem"
+     },
+     "saida": "11h39",
+     "chegada": "13h55",
+     "duracao": "2h16",
+     "colunas": [
+      [
+       "Trem",
+       "8908"
+      ],
+      [
+       "Código da reserva",
+       "OET3TM"
+      ],
+      [
+       "Passageiros",
+       "2 adultos"
+      ],
+      [
+       "Assentos",
+       "A confirmar"
+      ]
+     ]
+    }
+   ],
+   "dicas_titulo": "DICAS PARA OS TRENS",
+   "dicas": [
+    "Atenção: a partida em Roma é da estação Tiburtina, e não da Termini.",
+    "Chegue à estação de 20 a 30 minutos antes. A plataforma (binario) aparece no painel pouco antes da partida.",
+    "Bilhetes de trem de alta velocidade têm data, horário e assento marcados, então não precisam ser validados.",
+    "Tenha o bilhete no celular (app da Omio) ou impresso para apresentar ao fiscal.",
+    "As malas ficam no bagageiro acima dos assentos ou nos espaços no fim do vagão.",
+    "Em Veneza, a estação Santa Lucia fica de frente para o Grande Canal: dali se segue de vaporetto ou a pé."
+   ]
+  }
+ ],
+ "hoteis": [
+  {
+   "tag": "PARIS · 3 NOITES",
+   "cor": "navy",
+   "nome": "ibis Styles Paris République",
+   "endereco": "9 Rue Léon Jouhaux · 75010 Paris, França",
+   "extras": [
+    "Telefone: +33 1 42 40 40 50",
+    "Metrô mais próximo: République (cerca de 3 min a pé)"
+   ],
+   "checkin": [
+    "03 nov",
+    "terça-feira",
+    "a partir das 14h"
+   ],
+   "checkout": [
+    "06 nov",
+    "sexta-feira",
+    "até 12h"
+   ],
+   "colunas": [
+    [
+     "Quarto",
+     "Standard · 1 cama de casal"
+    ],
+    [
+     "Regime",
+     "Café da manhã incluso"
+    ],
+    [
+     "Hóspedes",
+     "2 adultos"
+    ],
+    [
+     "Titular",
+     "Camila de Freitas Rodrigues"
+    ]
+   ],
+   "reserva": "Reserva nº 1645357"
+  },
+  {
+   "tag": "ROMA · 3 NOITES",
+   "cor": "teal",
+   "nome": "Hotel St. Moritz",
+   "endereco": "Via Nazionale, 51 · 00184 Roma, Itália",
+   "extras": [
+    "Metrô mais próximo: Repubblica (cerca de 8 min a pé)"
+   ],
+   "checkin": [
+    "06 nov",
+    "sexta-feira",
+    "a partir das 14h"
+   ],
+   "checkout": [
+    "09 nov",
+    "segunda-feira",
+    "até 11h"
+   ],
+   "colunas": [
+    [
+     "Quarto",
+     "Duplo ou Twin"
+    ],
+    [
+     "Regime",
+     "Café da manhã incluso"
+    ],
+    [
+     "Hóspedes",
+     "2 adultos"
+    ],
+    [
+     "Titular",
+     "Camila de Freitas Rodrigues"
+    ]
+   ],
+   "reserva": "Reserva nº 1646640"
+  },
+  {
+   "tag": "FLORENÇA · 2 NOITES",
+   "cor": "sky",
+   "nome": "B&B Hotel Firenze Pitti Palace al Ponte Vecchio",
+   "endereco": "Borgo San Jacopo, 3/r · 50125 Florença, Itália",
+   "extras": [
+    "Telefone: +39 055 239 8711",
+    "A cerca de 2 min a pé da Ponte Vecchio"
+   ],
+   "checkin": [
+    "09 nov",
+    "segunda-feira",
+    "a partir das 14h"
+   ],
+   "checkout": [
+    "11 nov",
+    "quarta-feira",
+    "até 12h"
+   ],
+   "colunas": [
+    [
+     "Quarto",
+     "Twin Conforto"
+    ],
+    [
+     "Regime",
+     "Café da manhã incluso"
+    ],
+    [
+     "Hóspedes",
+     "2 adultos"
+    ],
+    [
+     "Titular",
+     "Camila de Freitas Rodrigues"
+    ]
+   ],
+   "reserva": "Reserva nº 1646629"
+  },
+  {
+   "tag": "VENEZA · 2 NOITES",
+   "cor": "teal",
+   "nome": "Hotel Cavalletto e Doge Orseolo",
+   "endereco": "Piazza San Marco, 1107 · 30124 Veneza, Itália",
+   "extras": [
+    "Telefone: +39 041 520 0955",
+    "Ao lado da Praça São Marcos"
+   ],
+   "checkin": [
+    "11 nov",
+    "quarta-feira",
+    "a partir das 14h"
+   ],
+   "checkout": [
+    "13 nov",
+    "sexta-feira",
+    "até 11h"
+   ],
+   "colunas": [
+    [
+     "Quarto",
+     "Annex Duplo ou Twin"
+    ],
+    [
+     "Regime",
+     "Café da manhã incluso"
+    ],
+    [
+     "Hóspedes",
+     "2 adultos"
+    ],
+    [
+     "Titular",
+     "Camila de Freitas Rodrigues"
+    ]
+   ],
+   "reserva": "Reserva nº 1646632"
+  },
+  {
+   "tag": "PARIS · 3 NOITES",
+   "cor": "navy",
+   "nome": "ibis Styles Paris République",
+   "endereco": "9 Rue Léon Jouhaux · 75010 Paris, França",
+   "extras": [
+    "Telefone: +33 1 42 40 40 50",
+    "Metrô mais próximo: République (cerca de 3 min a pé)"
+   ],
+   "checkin": [
+    "13 nov",
+    "sexta-feira",
+    "a partir das 14h"
+   ],
+   "checkout": [
+    "16 nov",
+    "segunda-feira",
+    "até 12h"
+   ],
+   "colunas": [
+    [
+     "Quarto",
+     "Standard · 1 cama de casal"
+    ],
+    [
+     "Regime",
+     "Café da manhã incluso"
+    ],
+    [
+     "Hóspedes",
+     "2 adultos"
+    ],
+    [
+     "Titular",
+     "Camila de Freitas Rodrigues"
+    ]
+   ],
+   "reserva": "Reserva nº 1646633"
+  }
+ ],
+ "resumo_hoteis": [
+  [
+   "Paris",
+   "ibis Styles Paris République",
+   "03–06 e 13–16/11"
+  ],
+  [
+   "Roma",
+   "Hotel St. Moritz",
+   "06–09/11"
+  ],
+  [
+   "Florença",
+   "B&B Hotel Firenze Pitti Palace",
+   "09–11/11"
+  ],
+  [
+   "Veneza",
+   "Hotel Cavalletto e Doge Orseolo",
+   "11–13/11"
+  ]
+ ],
+ "dias": [
+  {
+   "dia": "02",
+   "mes": "NOV",
+   "semana": "SEG",
+   "cidade": "RIO DE JANEIRO",
+   "titulo": "Embarque para Paris",
+   "cor": "navy",
+   "rota_resumo": "Rio → Paris",
+   "resumo": "Embarque no voo AF 0409 às 23h40",
+   "itens": [
+    {
+     "hora": "20h40",
+     "titulo": "Chegada ao Galeão",
+     "texto": "Três horas de antecedência para o voo internacional: check-in da Air France e despacho das malas."
+    },
+    {
+     "hora": "23h40",
+     "titulo": "Voo AF 0409 para Paris",
+     "texto": "Voo noturno direto. Vale tentar dormir a bordo para chegar mais descansado."
+    }
+   ]
+  },
+  {
+   "dia": "03",
+   "mes": "NOV",
+   "semana": "TER",
+   "cidade": "PARIS",
+   "titulo": "Chegada a Paris e passeio leve",
+   "cor": "navy",
+   "rota_resumo": "Paris",
+   "resumo": "Chegada às 14h45 · Canal Saint-Martin e Le Marais",
+   "itens": [
+    {
+     "hora": "14h45",
+     "titulo": "Chegada ao Charles de Gaulle",
+     "texto": "Imigração e retirada das malas."
+    },
+    {
+     "hora": "16h00",
+     "titulo": "Traslado e check-in",
+     "texto": "De táxi (cerca de 45 min a 1h, conforme o trânsito) ou de trem RER B até Gare du Nord e depois metrô. Check-in no ibis Styles Paris République."
+    },
+    {
+     "hora": "17h30",
+     "titulo": "Canal Saint-Martin",
+     "texto": "O canal fica a poucos passos do hotel. Caminhada sem pressa pelas pontes de ferro e pelos cafés à beira d'água."
+    },
+    {
+     "hora": "19h00",
+     "titulo": "Le Marais e Place des Vosges",
+     "texto": "Caminhada de cerca de 20 minutos até o Marais, um dos bairros mais charmosos de Paris, terminando na Place des Vosges iluminada."
+    },
+    {
+     "hora": "20h00",
+     "titulo": "Jantar no Marais",
+     "texto": "Bistrôs e cafés por todo o bairro. Depois, voltar cedo ao hotel para descansar do fuso."
+    }
+   ]
+  },
+  {
+   "dia": "04",
+   "mes": "NOV",
+   "semana": "QUA",
+   "cidade": "PARIS",
+   "titulo": "Torre Eiffel e cruzeiro no Sena",
+   "cor": "navy",
+   "rota_resumo": "Paris",
+   "resumo": "Torre Eiffel às 10h · Cruzeiro com jantar no Sena às 18h30",
+   "itens": [
+    {
+     "hora": "08h00",
+     "titulo": "Café da manhã no hotel"
+    },
+    {
+     "hora": "09h15",
+     "titulo": "A caminho da Torre Eiffel",
+     "texto": "Metrô linha 9, direto de République até Trocadéro (cerca de 30 min). Atravessar a Ponte d'Iéna a pé, com a melhor vista da torre para fotos."
+    },
+    {
+     "hora": "10h00",
+     "titulo": "Torre Eiffel: acesso reservado ao topo ou 2º andar",
+     "texto": "Duração de 1h30. Chegue 15 minutos antes ao ponto de encontro indicado no voucher.",
+     "ingresso": {
+      "tipo": "getyourguide",
+      "codigo": "GYG2Q88YYHKG",
+      "pin": "D@wwRZmF"
+     }
+    },
+    {
+     "hora": "12h00",
+     "titulo": "Almoço na Rue Cler",
+     "texto": "Rua de pedestres perto da torre, com cafés, padarias e queijarias."
+    },
+    {
+     "hora": "14h00",
+     "titulo": "Caminhada pelo Sena até a Pont Alexandre III",
+     "texto": "Passeio leve pela margem do rio até a ponte mais ornamentada de Paris. Depois, retorno ao hotel para descansar."
+    },
+    {
+     "hora": "18h30",
+     "titulo": "Cruzeiro com jantar bistronômico no Rio Sena",
+     "texto": "Duração de 1h30, com Paris iluminada à noite. Chegue 20 minutos antes ao ponto de embarque indicado no voucher.",
+     "ingresso": {
+      "tipo": "getyourguide",
+      "codigo": "GYG7VKLHV3LX",
+      "pin": "e99KP#W1"
+     }
+    }
+   ]
+  },
+  {
+   "dia": "05",
+   "mes": "NOV",
+   "semana": "QUI",
+   "cidade": "PARIS",
+   "titulo": "Dia na Disneyland Paris",
+   "cor": "navy",
+   "rota_resumo": "Paris",
+   "resumo": "Dia inteiro na Disneyland Paris",
+   "itens": [
+    {
+     "hora": "07h30",
+     "titulo": "Café da manhã no hotel"
+    },
+    {
+     "hora": "08h15",
+     "titulo": "A caminho da Disney",
+     "texto": "Metrô linha 11 de République até Châtelet e, de lá, trem RER A até a estação Marne-la-Vallée – Chessy, na porta dos parques. São cerca de 1h no total. A estação fica fora da zona central de Paris, então o bilhete precisa ser específico para esse trecho."
+    },
+    {
+     "hora": "09h30",
+     "titulo": "Disneyland Paris: ingresso de 1 dia (1 ou 2 parques)",
+     "texto": "Parque aberto das 9h30 às 23h. Baixem o app oficial da Disneyland Paris para ver o tempo de fila das atrações e o horário dos shows do dia.",
+     "ingresso": {
+      "tipo": "getyourguide",
+      "codigo": "GYG32LWWBVV4",
+      "pin": "GD6XfE3J"
+     }
+    },
+    {
+     "hora": "21h00",
+     "titulo": "Retorno ao hotel",
+     "texto": "Volta pelo mesmo caminho, de RER A e metrô. Vale não voltar muito tarde: no dia seguinte, o despacho das malas para o voo a Roma fecha às 10h55, em Orly."
+    }
+   ]
+  },
+  {
+   "dia": "06",
+   "mes": "NOV",
+   "semana": "SEX",
+   "cidade": "PARIS – ROMA",
+   "titulo": "Chegada a Roma e Centro Histórico",
+   "cor": "teal",
+   "rota_resumo": "Paris → Roma",
+   "resumo": "Voo às 11h35 · Fontana di Trevi, Pantheon e Piazza Navona",
+   "itens": [
+    {
+     "hora": "07h30",
+     "titulo": "Café da manhã e check-out",
+     "texto": "Check-out no ibis Styles Paris République."
+    },
+    {
+     "hora": "08h45",
+     "titulo": "A caminho de Orly",
+     "texto": "Metrô linha 11 de République até Châtelet e, de lá, linha 14 direto até o Aeroporto de Orly (cerca de 50 min). Com malas, o táxi também é uma boa opção."
+    },
+    {
+     "hora": "09h35",
+     "titulo": "Despacho das malas na easyJet",
+     "texto": "Orly, Terminal 1. O despacho abre às 9h35 e fecha às 10h55, sem tolerância."
+    },
+    {
+     "hora": "11h35",
+     "titulo": "Voo EJU 4939 para Roma",
+     "texto": "Localizador KCBZZ17."
+    },
+    {
+     "hora": "13h40",
+     "titulo": "Chegada a Roma Fiumicino",
+     "texto": "Do aeroporto, o trem Leonardo Express vai direto até a estação Roma Termini (cerca de 30 min). De lá até o hotel são poucos minutos de táxi ou uma curta caminhada."
+    },
+    {
+     "hora": "15h00",
+     "titulo": "Check-in no Hotel St. Moritz",
+     "texto": "Via Nazionale, 51."
+    },
+    {
+     "hora": "16h30",
+     "titulo": "Fontana di Trevi",
+     "texto": "Caminhada vespertina pelo Centro Histórico. Não deixem de jogar a moeda de costas para a fonte: diz a tradição que é a garantia de voltar a Roma."
+    },
+    {
+     "hora": "17h30",
+     "titulo": "Pantheon",
+     "texto": "Templo romano com quase 2 mil anos e a famosa cúpula com abertura para o céu. A entrada no interior é paga; vale comprar o ingresso online."
+    },
+    {
+     "hora": "19h00",
+     "titulo": "Piazza Navona e jantar",
+     "texto": "A poucos minutos do Pantheon, a praça das fontes de Bernini é um ótimo lugar para fechar o dia com um jantar italiano."
+    }
+   ]
+  },
+  {
+   "dia": "07",
+   "mes": "NOV",
+   "semana": "SAB",
+   "cidade": "ROMA",
+   "titulo": "Praça da Espanha e Vaticano",
+   "cor": "teal",
+   "rota_resumo": "Roma",
+   "resumo": "Praça da Espanha · Museus Vaticanos e Capela Sistina às 14h",
+   "itens": [
+    {
+     "hora": "08h00",
+     "titulo": "Café da manhã no hotel"
+    },
+    {
+     "hora": "09h30",
+     "titulo": "Piazza di Spagna e Via Condotti",
+     "texto": "Caminhada de cerca de 20 minutos do hotel até a famosa escadaria da Praça da Espanha e as ruas elegantes ao redor, como a Via Condotti."
+    },
+    {
+     "hora": "12h00",
+     "titulo": "Almoço no bairro Prati",
+     "texto": "Metrô linha A, da estação Spagna até Ottaviano. O bairro, vizinho ao Vaticano, tem ótimas trattorias e é mais tranquilo que a região dos museus."
+    },
+    {
+     "hora": "13h30",
+     "titulo": "Chegada aos Museus Vaticanos",
+     "texto": "Entrada pela Viale Vaticano. Para a Capela Sistina, ombros e joelhos precisam estar cobertos."
+    },
+    {
+     "hora": "14h00",
+     "titulo": "Museus Vaticanos e Capela Sistina",
+     "texto": "Reservem cerca de 3 horas para a visita. Na Capela Sistina não é permitido fotografar.",
+     "ingresso": {
+      "tipo": "getyourguide",
+      "codigo": "GYGX7M45ZMHA",
+      "pin": "=f9Vrd7Z"
+     }
+    },
+    {
+     "hora": "17h30",
+     "titulo": "Castel Sant'Angelo e Ponte Sant'Angelo",
+     "texto": "Caminhada pela Via della Conciliazione, com vista para a Basílica de São Pedro, até a ponte das estátuas de anjos, linda ao entardecer."
+    },
+    {
+     "hora": "19h30",
+     "titulo": "Jantar em Trastevere",
+     "texto": "Bairro boêmio de ruelas e trattorias do outro lado do Rio Tibre. Ideal para terminar o dia com massa e vinho."
+    }
+   ]
+  },
+  {
+   "dia": "08",
+   "mes": "NOV",
+   "semana": "DOM",
+   "cidade": "ROMA",
+   "titulo": "Coliseu e Roma Antiga",
+   "cor": "teal",
+   "rota_resumo": "Roma",
+   "resumo": "Santa Maria Maior e Monti · Coliseu, Fórum e Palatino às 14h",
+   "itens": [
+    {
+     "hora": "08h30",
+     "titulo": "Café da manhã no hotel"
+    },
+    {
+     "hora": "09h30",
+     "titulo": "Basílica de Santa Maria Maior",
+     "texto": "Uma das quatro basílicas papais de Roma, a cerca de 10 minutos a pé do hotel, com mosaicos de mais de 1.500 anos."
+    },
+    {
+     "hora": "10h30",
+     "titulo": "Bairro Monti",
+     "texto": "O bairro mais charmoso entre o hotel e o Coliseu, com ruas de pedra, lojinhas, cafés e a praça da Madonna dei Monti."
+    },
+    {
+     "hora": "12h30",
+     "titulo": "Almoço em Monti"
+    },
+    {
+     "hora": "13h30",
+     "titulo": "A caminho do Coliseu",
+     "texto": "Cheguem com antecedência ao ponto de encontro indicado no voucher e levem documento com foto."
+    },
+    {
+     "hora": "14h00",
+     "titulo": "Coliseu, Fórum Romano e Monte Palatino",
+     "texto": "O horário marca a entrada no Coliseu (cerca de 75 min). Em seguida, a visita continua pelo Fórum Romano e pelo Monte Palatino. O ingresso inclui um app de audioguia: baixem antes e levem fones de ouvido.",
+     "ingresso": {
+      "tipo": "getyourguide",
+      "codigo": "GYGG45GZ6FGF",
+      "pin": "d@dnc8@w"
+     }
+    },
+    {
+     "hora": "17h00",
+     "titulo": "Mirante do Campidoglio",
+     "texto": "Subida à Piazza del Campidoglio, desenhada por Michelangelo, para ver o Fórum Romano ao entardecer."
+    },
+    {
+     "hora": "19h30",
+     "titulo": "Jantar de despedida de Roma",
+     "texto": "Depois, malas prontas: o trem para Florença sai cedo no dia seguinte, da estação Tiburtina."
+    }
+   ]
+  },
+  {
+   "dia": "09",
+   "mes": "NOV",
+   "semana": "SEG",
+   "cidade": "ROMA – FLORENÇA",
+   "titulo": "Chegada a Florença e roteiro histórico a pé",
+   "cor": "sky",
+   "rota_resumo": "Roma → Florença",
+   "resumo": "Trem às 09h35 · Duomo, Ponte Vecchio e Piazzale Michelangelo",
+   "itens": [
+    {
+     "hora": "07h00",
+     "titulo": "Café da manhã e check-out",
+     "texto": "Check-out no Hotel St. Moritz."
+    },
+    {
+     "hora": "08h15",
+     "titulo": "A caminho da estação Tiburtina",
+     "texto": "Atenção: o trem sai da Tiburtina, não da Termini. Com as malas, o mais prático é ir de táxi (cerca de 20 min)."
+    },
+    {
+     "hora": "09h35",
+     "titulo": "Trem Frecciarossa 9308 para Florença",
+     "texto": "Código da reserva J5E7M5."
+    },
+    {
+     "hora": "11h01",
+     "titulo": "Chegada a Firenze Santa Maria Novella",
+     "texto": "Táxi até o hotel (cerca de 10 min) para deixar as malas. O check-in é a partir das 14h."
+    },
+    {
+     "hora": "12h15",
+     "titulo": "Almoço no Mercato Centrale",
+     "texto": "Mercado histórico com um andar inteiro de barracas de comida toscana: massas frescas, sanduíche de lampredotto, queijos e vinhos."
+    },
+    {
+     "hora": "14h00",
+     "titulo": "Piazza del Duomo e Catedral de Santa Maria del Fiore",
+     "texto": "A catedral com a cúpula de Brunelleschi, o Campanário de Giotto e o Batistério, tudo na mesma praça. A entrada na catedral é gratuita, mas costuma ter fila."
+    },
+    {
+     "hora": "15h15",
+     "titulo": "Piazza della Signoria e Ponte Vecchio",
+     "texto": "Caminhada pela praça das estátuas até a ponte das joalherias sobre o Rio Arno, a poucos passos do hotel. Paradinha rápida para o check-in."
+    },
+    {
+     "hora": "16h15",
+     "titulo": "Pôr do sol na Piazzale Michelangelo",
+     "texto": "Subida de cerca de 25 minutos a pé desde a Ponte Vecchio. Em novembro o sol se põe cedo, perto das 17h, então não atrasem."
+    },
+    {
+     "hora": "19h30",
+     "titulo": "Jantar no Oltrarno",
+     "texto": "O bairro do hotel, do outro lado do rio, é cheio de trattorias autênticas. Ótimo lugar para provar a bistecca alla fiorentina."
+    }
+   ]
+  },
+  {
+   "dia": "10",
+   "mes": "NOV",
+   "semana": "TER",
+   "cidade": "FLORENÇA",
+   "titulo": "David de Michelangelo e Oltrarno",
+   "cor": "sky",
+   "rota_resumo": "Florença",
+   "resumo": "Boboli e Santa Croce · Galeria da Academia (David) às 14h",
+   "itens": [
+    {
+     "hora": "08h30",
+     "titulo": "Café da manhã no hotel"
+    },
+    {
+     "hora": "09h30",
+     "titulo": "Palazzo Pitti e Jardim de Boboli",
+     "texto": "Ao lado do hotel: o palácio dos Médici e seus jardins renascentistas, com vista para os telhados de Florença. A luz da manhã é perfeita para fotos."
+    },
+    {
+     "hora": "11h30",
+     "titulo": "Basílica de Santa Croce",
+     "texto": "Atravessando o Rio Arno, a igreja onde estão os túmulos de Michelangelo e Galileu, com uma praça ampla e cheia de cafés."
+    },
+    {
+     "hora": "12h30",
+     "titulo": "Almoço na Via dei Neri",
+     "texto": "Rua perto da Galeria Uffizi, famosa pelos sanduíches de schiacciata com frios toscanos."
+    },
+    {
+     "hora": "14h00",
+     "titulo": "Galeria da Academia: David de Michelangelo",
+     "texto": "Ingresso oficial com horário reservado, sem filas, para ver a estátua original do David. Cheguem às 13h45; a galeria fica a cerca de 15 minutos a pé da Via dei Neri.",
+     "ingresso": {
+      "tipo": "drive",
+      "texto": "Levem o ingresso no celular ou impresso, junto com um documento com foto."
+     }
+    },
+    {
+     "hora": "15h30",
+     "titulo": "Mercado de San Lorenzo",
+     "texto": "Pertinho da Academia, as barracas de artigos de couro são ótimas para compras e lembranças."
+    },
+    {
+     "hora": "17h00",
+     "titulo": "Descanso no hotel"
+    },
+    {
+     "hora": "19h30",
+     "titulo": "Aperitivo e jantar no Oltrarno",
+     "texto": "Última noite em Florença. O trem para Veneza sai só às 11h39 do dia seguinte, então a manhã é tranquila."
+    }
+   ]
+  },
+  {
+   "dia": "11",
+   "mes": "NOV",
+   "semana": "QUA",
+   "cidade": "FLORENÇA – VENEZA",
+   "titulo": "Chegada a Veneza: canais e pontes",
+   "cor": "teal",
+   "rota_resumo": "Florença → Veneza",
+   "resumo": "Trem às 11h39 · Grand Canal, Rialto e Piazza San Marco",
+   "itens": [
+    {
+     "hora": "08h30",
+     "titulo": "Café da manhã e check-out",
+     "texto": "Manhã tranquila. Check-out no B&B Hotel Firenze Pitti Palace."
+    },
+    {
+     "hora": "10h45",
+     "titulo": "Táxi até a estação Santa Maria Novella",
+     "texto": "Cerca de 10 minutos, com as malas."
+    },
+    {
+     "hora": "11h39",
+     "titulo": "Trem 8908 para Veneza",
+     "texto": "Código da reserva OET3TM."
+    },
+    {
+     "hora": "13h55",
+     "titulo": "Chegada a Venezia Santa Lucia",
+     "texto": "A estação fica de frente para o Grand Canal."
+    },
+    {
+     "hora": "14h15",
+     "titulo": "Vaporetto linha 1 pelo Grand Canal",
+     "texto": "Da parada Ferrovia, em frente à estação, até San Marco Vallaresso (cerca de 45 min). O trajeto já é um passeio pelo canal, passando sob a Ponte de Rialto. O bilhete é vendido nas máquinas da ACTV, na própria parada."
+    },
+    {
+     "hora": "15h15",
+     "titulo": "Check-in no Hotel Cavalletto e Doge Orseolo",
+     "texto": "A poucos passos da parada San Marco Vallaresso."
+    },
+    {
+     "hora": "16h00",
+     "titulo": "Ponte de Rialto",
+     "texto": "Caminhada de cerca de 10 minutos pelas ruelas até a ponte mais antiga do Grand Canal, com uma das vistas mais famosas de Veneza."
+    },
+    {
+     "hora": "17h00",
+     "titulo": "Piazza San Marco ao entardecer",
+     "texto": "A Basílica de São Marcos, o Campanile e o Palácio Ducal, ao lado do hotel. Em novembro pode acontecer a acqua alta (maré alta): fiquem atentos aos avisos na cidade."
+    },
+    {
+     "hora": "17h45",
+     "titulo": "Ponte dos Suspiros",
+     "texto": "A melhor vista é da Ponte della Paglia, ao lado do Palácio Ducal, de frente para a laguna."
+    },
+    {
+     "hora": "19h30",
+     "titulo": "Cicchetti e spritz nos bacari",
+     "texto": "Jantar à moda veneziana: petiscos (cicchetti) nos bares tradicionais (bacari), acompanhados de um spritz."
+    }
+   ]
+  },
+  {
+   "dia": "12",
+   "mes": "NOV",
+   "semana": "QUI",
+   "cidade": "VENEZA",
+   "titulo": "Gôndola e o melhor de Veneza",
+   "cor": "teal",
+   "rota_resumo": "Veneza",
+   "resumo": "Basílica e Palácio Ducal · Passeio de gôndola às 14h30",
+   "itens": [
+    {
+     "hora": "08h00",
+     "titulo": "Café da manhã no hotel"
+    },
+    {
+     "hora": "09h00",
+     "titulo": "Basílica de São Marcos",
+     "texto": "Cheguem cedo para pegar menos fila e ver os mosaicos dourados com calma. Ombros e joelhos cobertos."
+    },
+    {
+     "hora": "10h30",
+     "titulo": "Palácio Ducal",
+     "texto": "O antigo palácio dos doges, com salões monumentais e a travessia por dentro da Ponte dos Suspiros até as antigas prisões. A entrada é paga; vale comprar online."
+    },
+    {
+     "hora": "12h30",
+     "titulo": "Almoço perto de San Marco"
+    },
+    {
+     "hora": "14h00",
+     "titulo": "A caminho da gôndola",
+     "texto": "Cheguem ao ponto de encontro indicado no voucher com 15 minutos de antecedência."
+    },
+    {
+     "hora": "14h30",
+     "titulo": "Passeio de gôndola pelo Grand Canal",
+     "texto": "Duração de 1 hora, com comentários no aplicativo. Baixem o app antes e levem fones de ouvido.",
+     "ingresso": {
+      "tipo": "getyourguide",
+      "codigo": "GYGBLG9668NB",
+      "pin": "Mh&5Fu4k"
+     }
+    },
+    {
+     "hora": "15h40",
+     "titulo": "Dorsoduro e Ponte dell'Accademia",
+     "texto": "Travessia da ponte de madeira com a vista mais clássica do Grand Canal e da Basílica de Santa Maria della Salute."
+    },
+    {
+     "hora": "16h15",
+     "titulo": "Pôr do sol nas Zattere",
+     "texto": "Calçadão à beira do canal de Giudecca, ótimo para ver o sol se pôr sobre a laguna. Em novembro, o pôr do sol é por volta das 16h45."
+    },
+    {
+     "hora": "19h30",
+     "titulo": "Jantar de despedida da Itália",
+     "texto": "Depois, malas prontas: amanhã a saída para o aeroporto é por volta das 7h."
+    }
+   ]
+  },
+  {
+   "dia": "13",
+   "mes": "NOV",
+   "semana": "SEX",
+   "cidade": "VENEZA – PARIS",
+   "titulo": "Volta a Paris: Louvre e Champs-Élysées",
+   "cor": "navy",
+   "rota_resumo": "Veneza → Paris",
+   "resumo": "Voo às 09h50 · Louvre, Tulherias e Champs-Élysées",
+   "itens": [
+    {
+     "hora": "06h45",
+     "titulo": "Check-out no hotel",
+     "texto": "Café da manhã rápido no hotel, se já estiver servido, ou no aeroporto."
+    },
+    {
+     "hora": "07h00",
+     "titulo": "A caminho do Aeroporto Marco Polo",
+     "texto": "De táxi aquático (cerca de 30 min, mais caro e mais confortável com malas) ou pelo barco Alilaguna (mais em conta, porém bem mais demorado)."
+    },
+    {
+     "hora": "09h50",
+     "titulo": "Voo AF 1127 para Paris",
+     "texto": "Localizador COL3UP."
+    },
+    {
+     "hora": "11h45",
+     "titulo": "Chegada ao Charles de Gaulle",
+     "texto": "Táxi ou RER B até o ibis Styles Paris République para deixar as malas. O check-in é a partir das 14h."
+    },
+    {
+     "hora": "13h30",
+     "titulo": "Almoço"
+    },
+    {
+     "hora": "14h30",
+     "titulo": "Museu do Louvre",
+     "texto": "Às sextas, o museu fica aberto até as 21h. Reservem cerca de 3 horas para ver a Mona Lisa, a Vênus de Milo e a Vitória de Samotrácia.",
+     "ingresso": {
+      "tipo": "atencao",
+      "texto": "Ingresso com horário marcado: comprar com antecedência no site oficial do Louvre."
+     }
+    },
+    {
+     "hora": "17h30",
+     "titulo": "Jardim das Tulherias e Place de la Concorde",
+     "texto": "Saindo do Louvre, caminhada pelo jardim até a praça do obelisco, onde começa a Champs-Élysées."
+    },
+    {
+     "hora": "18h15",
+     "titulo": "Avenue des Champs-Élysées",
+     "texto": "Passeio pela avenida mais famosa de Paris, já iluminada, com lojas e cafés pelo caminho (cerca de 2 km)."
+    },
+    {
+     "hora": "19h00",
+     "titulo": "Arco do Triunfo",
+     "texto": "Na Place Charles de Gaulle, para contemplar o monumento iluminado ao fim da avenida."
+    },
+    {
+     "hora": "20h00",
+     "titulo": "Jantar e check-in no hotel",
+     "texto": "Metrô de volta para République."
+    }
+   ]
+  },
+  {
+   "dia": "14",
+   "mes": "NOV",
+   "semana": "SAB",
+   "cidade": "PARIS – VERSALHES",
+   "titulo": "Palácio e Jardins de Versalhes",
+   "cor": "navy",
+   "rota_resumo": "Paris",
+   "resumo": "Palácio e Jardins de Versalhes às 11h30",
+   "itens": [
+    {
+     "hora": "08h00",
+     "titulo": "Café da manhã no hotel"
+    },
+    {
+     "hora": "09h45",
+     "titulo": "A caminho de Versalhes",
+     "texto": "Metrô linha 8, direto de République até Invalides, e de lá o trem RER C até a estação Versailles Château Rive Gauche (cerca de 1h10 no total). Da estação ao palácio são uns 10 minutos a pé."
+    },
+    {
+     "hora": "11h00",
+     "titulo": "Chegada ao palácio",
+     "texto": "Cheguem com folga: antes da entrada há fila de controle de segurança."
+    },
+    {
+     "hora": "11h30",
+     "titulo": "Palácio de Versalhes: entrada com horário reservado",
+     "texto": "Visita aos apartamentos reais e à Galeria dos Espelhos, com audioguia em português. Depois, acesso livre aos jardins.",
+     "ingresso": {
+      "tipo": "getyourguide",
+      "codigo": "GYG996Q9QV93",
+      "pin": "kUqv@uH1"
+     }
+    },
+    {
+     "hora": "13h30",
+     "titulo": "Almoço no domínio de Versalhes",
+     "texto": "Há restaurantes e cafés dentro do palácio e nos jardins."
+    },
+    {
+     "hora": "14h30",
+     "titulo": "Jardins de Versalhes",
+     "texto": "Passeio pelos jardins à francesa até o Grande Canal. Em novembro os dias são curtos, então aproveitem a tarde com calma até o fim da luz."
+    },
+    {
+     "hora": "17h00",
+     "titulo": "Retorno a Paris",
+     "texto": "Mesmo caminho da ida, de RER C. Desçam na estação Saint-Michel – Notre-Dame."
+    },
+    {
+     "hora": "19h30",
+     "titulo": "Jantar em Saint-Germain-des-Prés",
+     "texto": "Bairro clássico da margem esquerda, com cafés históricos e ótimos bistrôs."
+    }
+   ]
+  },
+  {
+   "dia": "15",
+   "mes": "NOV",
+   "semana": "DOM",
+   "cidade": "PARIS",
+   "titulo": "Dia livre e despedida",
+   "cor": "navy",
+   "rota_resumo": "Paris",
+   "resumo": "Dia livre · Montmartre, Galeries Lafayette e despedida",
+   "itens": [
+    {
+     "hora": "08h30",
+     "titulo": "Café da manhã com calma no hotel"
+    },
+    {
+     "hora": "10h00",
+     "titulo": "Opcional: Montmartre e Sacré-Cœur",
+     "texto": "Manhã de domingo no bairro dos artistas: a Basílica do Sacré-Cœur, a vista do alto da colina e a Place du Tertre com seus pintores."
+    },
+    {
+     "hora": "13h30",
+     "titulo": "Compras nas Galeries Lafayette",
+     "texto": "Aos domingos, a loja do Boulevard Haussmann abre das 11h às 19h. Não deixem de ver a cúpula de vitrais e a vista do terraço. Turistas de fora da União Europeia podem pedir a devolução de impostos nas compras: levem o passaporte."
+    },
+    {
+     "hora": "16h30",
+     "titulo": "Café numa calçada parisiense",
+     "texto": "Uma pausa clássica perto da Ópera Garnier, que fica ao lado das Galeries."
+    },
+    {
+     "hora": "17h30",
+     "titulo": "Opcional: Île de la Cité e Notre-Dame",
+     "texto": "Passeio de despedida pela ilha onde Paris nasceu, com a catedral de Notre-Dame iluminada."
+    },
+    {
+     "hora": "20h00",
+     "titulo": "Jantar de despedida",
+     "texto": "Depois, malas prontas: amanhã a saída para o aeroporto é às 9h30."
+    }
+   ]
+  },
+  {
+   "dia": "16",
+   "mes": "NOV",
+   "semana": "SEG",
+   "cidade": "PARIS – RIO DE JANEIRO",
+   "titulo": "Volta para casa",
+   "cor": "navy",
+   "rota_resumo": "Paris → Rio",
+   "resumo": "Voo AF 0410 às 13h50 · Chegada ao Galeão às 21h25",
+   "itens": [
+    {
+     "hora": "07h30",
+     "titulo": "Café da manhã e check-out"
+    },
+    {
+     "hora": "09h30",
+     "titulo": "A caminho do Charles de Gaulle",
+     "texto": "De táxi ou de trem RER B (cerca de 1h)."
+    },
+    {
+     "hora": "10h45",
+     "titulo": "Check-in na Air France",
+     "texto": "Se fizeram compras com devolução de impostos, validem os formulários nos totens de détaxe do aeroporto antes de despachar as malas."
+    },
+    {
+     "hora": "13h50",
+     "titulo": "Voo AF 0410 para o Rio de Janeiro",
+     "texto": "Localizador B6TERW."
+    },
+    {
+     "hora": "21h25",
+     "titulo": "Chegada ao Galeão",
+     "texto": "Bem-vindos de volta!"
+    }
+   ]
+  }
+ ]
+}
